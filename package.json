@@ -1,0 +1,61 @@
+{
+  "name": "mcp-agent-tools",
+  "version": "0.1.0",
+  "description": "Read-only TypeScript MCP server giving AI agents package registry & vulnerability inspection tools (npm, PyPI, OSV) with Zod validation, rate limiting, and timeouts.",
+  "license": "MIT",
+  "author": "Mikee Jazmines",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mikeejazmines/mcp-agent-tools.git"
+  },
+  "homepage": "https://github.com/mikeejazmines/mcp-agent-tools#readme",
+  "bugs": {
+    "url": "https://github.com/mikeejazmines/mcp-agent-tools/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai-agents",
+    "typescript",
+    "zod",
+    "npm",
+    "pypi",
+    "osv",
+    "security"
+  ],
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "mcp-agent-tools": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc && chmod +x dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:cov": "vitest run --coverage",
+    "dev": "tsx src/index.ts",
+    "demo": "tsx scripts/demo.ts",
+    "prepublishOnly": "npm run typecheck && npm run test && npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
